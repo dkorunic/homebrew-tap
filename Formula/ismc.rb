@@ -5,12 +5,12 @@
 class Ismc < Formula
   desc "Apple SMC CLI tool that can decode and display temperature, fans, battery, power, voltage and current information"
   homepage "https://github.com/dkorunic/iSMC"
-  version "0.18.7"
+  version "0.18.8"
   license "GPL-3.0"
   depends_on :macos
 
-  url "https://github.com/dkorunic/iSMC/releases/download/v0.18.7/iSMC_Darwin_all.tar.gz"
-  sha256 "f53ee3e09e0409f4e52df3e7bb9acf0930c6f61a13a2a5182676de85ee252ab5"
+  url "https://github.com/dkorunic/iSMC/releases/download/v0.18.8/iSMC_Darwin_all.tar.gz"
+  sha256 "2311bf258e204b6adcaa7beae9cfe09a177615cfa269a75f2f6d2004d7da3fe4"
 
   define_method(:install) do
     bin.install "iSMC"
