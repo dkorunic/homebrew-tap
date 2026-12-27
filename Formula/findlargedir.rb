@@ -1,37 +1,37 @@
 class Findlargedir < Formula
-  desc "find all blackhole directories with a huge amount of filesystem entries in a flat structure"
+  desc "Fast Rust CLI to find "black hole" directories with millions of entries, without reading them"
   homepage "https://github.com/dkorunic/findlargedir"
-  version "0.14.0"
+  version "0.15.0"
   if OS.mac?
     if Hardware::CPU.arm?
-      url "https://github.com/dkorunic/findlargedir/releases/download/0.14.0/findlargedir-aarch64-apple-darwin.tar.xz"
-      sha256 "ea3883934f069f4f285581157f6b337a3d9412f08b9ca59df6330b608a99ddb3"
+      url "https://github.com/dkorunic/findlargedir/releases/download/0.15.0/findlargedir-aarch64-apple-darwin.tar.xz"
+      sha256 "5be9c6d56495f7376457d8c240c3e4290eb9b971126fd9af80d3fc11021a153c"
     end
     if Hardware::CPU.intel?
-      url "https://github.com/dkorunic/findlargedir/releases/download/0.14.0/findlargedir-x86_64-apple-darwin.tar.xz"
-      sha256 "6c26b953b3fa68ec2d78d0e8bc9285c32441afbcaf5e54cd71f20d03f019d939"
+      url "https://github.com/dkorunic/findlargedir/releases/download/0.15.0/findlargedir-x86_64-apple-darwin.tar.xz"
+      sha256 "80a43efe92c544c7105f6b07d717a9c04f55f807a7ca509ea07e501a3e37de65"
     end
   end
   if OS.linux?
     if Hardware::CPU.arm?
-      url "https://github.com/dkorunic/findlargedir/releases/download/0.14.0/findlargedir-aarch64-unknown-linux-gnu.tar.xz"
-      sha256 "3b0c3c8e70c9e5e3072b85d51c685ad1883dbe458ee9359ee9c8d447468b6245"
+      url "https://github.com/dkorunic/findlargedir/releases/download/0.15.0/findlargedir-aarch64-unknown-linux-gnu.tar.xz"
+      sha256 "9d99454eda690d9ff78c4b07b5aee82c8f0dbeb0d3e8b5636cc2fdb8aa93834a"
     end
     if Hardware::CPU.intel?
-      url "https://github.com/dkorunic/findlargedir/releases/download/0.14.0/findlargedir-x86_64-unknown-linux-gnu.tar.xz"
-      sha256 "32c104cbe1da8112d788befeb0e5baaaa34a6a8d723fd675043d1a1c582344b6"
+      url "https://github.com/dkorunic/findlargedir/releases/download/0.15.0/findlargedir-x86_64-unknown-linux-gnu.tar.xz"
+      sha256 "54e98a6e231ed1d6f8fd83b327fb79cb9b8773c675f1b80cf923b5082a2fd438"
     end
   end
   license "MIT"
 
   BINARY_ALIASES = {
-    "aarch64-apple-darwin":              {},
-    "aarch64-unknown-linux-gnu":         {},
-    "x86_64-apple-darwin":               {},
-    "x86_64-unknown-linux-gnu":          {},
+    "aarch64-apple-darwin": {},
+    "aarch64-unknown-linux-gnu": {},
+    "x86_64-apple-darwin": {},
+    "x86_64-unknown-linux-gnu": {},
     "x86_64-unknown-linux-musl-dynamic": {},
-    "x86_64-unknown-linux-musl-static":  {},
-  }.freeze
+    "x86_64-unknown-linux-musl-static": {}
+  }
 
   def target_triple
     cpu = Hardware::CPU.arm? ? "aarch64" : "x86_64"
@@ -49,10 +49,18 @@ class Findlargedir < Formula
   end
 
   def install
-    bin.install "findlargedir" if OS.mac? && Hardware::CPU.arm?
-    bin.install "findlargedir" if OS.mac? && Hardware::CPU.intel?
-    bin.install "findlargedir" if OS.linux? && Hardware::CPU.arm?
-    bin.install "findlargedir" if OS.linux? && Hardware::CPU.intel?
+    if OS.mac? && Hardware::CPU.arm?
+      bin.install "findlargedir"
+    end
+    if OS.mac? && Hardware::CPU.intel?
+      bin.install "findlargedir"
+    end
+    if OS.linux? && Hardware::CPU.arm?
+      bin.install "findlargedir"
+    end
+    if OS.linux? && Hardware::CPU.intel?
+      bin.install "findlargedir"
+    end
 
     install_binary_aliases!
 
