@@ -1,25 +1,25 @@
 class Minifind < Formula
-  desc "minimal find reimplementation"
+  desc "Fast, parallel find(1) reimplementation in Rust: a work-stealing directory walker with find-compatible predicates"
   homepage "https://github.com/dkorunic/minifind"
-  version "0.10.2"
+  version "0.11.1"
   if OS.mac?
     if Hardware::CPU.arm?
-      url "https://github.com/dkorunic/minifind/releases/download/0.10.2/minifind-aarch64-apple-darwin.tar.xz"
-      sha256 "28eccdaceccca212475d6e8cb4efba59290d0e7f4b24ba1fe9d7802d6643b8d5"
+      url "https://github.com/dkorunic/minifind/releases/download/0.11.1/minifind-aarch64-apple-darwin.tar.xz"
+      sha256 "ce0c42ee00b608b3d51948190db45e23c2342301b93830c87a420f1a3aada617"
     end
     if Hardware::CPU.intel?
-      url "https://github.com/dkorunic/minifind/releases/download/0.10.2/minifind-x86_64-apple-darwin.tar.xz"
-      sha256 "5351a519050b599c5cacc812a8d3af89dc37f24662d6017c50501d32879a6ae1"
+      url "https://github.com/dkorunic/minifind/releases/download/0.11.1/minifind-x86_64-apple-darwin.tar.xz"
+      sha256 "584e1127e02b04c3d39ec639bf59496352d77d04871a4467c2e6d19143bdb2fe"
     end
   end
   if OS.linux?
     if Hardware::CPU.arm?
-      url "https://github.com/dkorunic/minifind/releases/download/0.10.2/minifind-aarch64-unknown-linux-gnu.tar.xz"
-      sha256 "ae8e1e90d868fd23da7c7fc8ce375367795d5ad5604948f2cfb9fac7e894cb88"
+      url "https://github.com/dkorunic/minifind/releases/download/0.11.1/minifind-aarch64-unknown-linux-gnu.tar.xz"
+      sha256 "06294ce733312abaf5da206e4a3ae31bdba0e29c38b77b7f110ffa47731cb53c"
     end
     if Hardware::CPU.intel?
-      url "https://github.com/dkorunic/minifind/releases/download/0.10.2/minifind-x86_64-unknown-linux-gnu.tar.xz"
-      sha256 "702d8b8ded0b3e5c4d649d7f6f23408b54a46495d6b0cc31d4174a0fe40ca349"
+      url "https://github.com/dkorunic/minifind/releases/download/0.11.1/minifind-x86_64-unknown-linux-gnu.tar.xz"
+      sha256 "50dc73479efaa294df023a835b69d35e5d71c74c2293ea35d3e7f45b35a9991a"
     end
   end
   license "MIT"
