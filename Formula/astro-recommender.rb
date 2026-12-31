@@ -5,12 +5,12 @@
 class AstroRecommender < Formula
   desc "Ranks deep sky objects and bright comets to image tonight from a given location"
   homepage "https://github.com/dkorunic/astro-recommender"
-  version "0.31.0"
+  version "0.32.0"
   license "MIT"
 
   on_macos do
-    url "https://github.com/dkorunic/astro-recommender/releases/download/v0.31.0/astro-recommender_Darwin_all.tar.gz"
-    sha256 "366c454820e821c61b06870cd10c142699a71ced9fdcbf98769960026b28edd0"
+    url "https://github.com/dkorunic/astro-recommender/releases/download/v0.32.0/astro-recommender_Darwin_all.tar.gz"
+    sha256 "aa19fd27fdf65385e70d866f4a99a8f2e6938bd92ec174b2ec4c8b6b840ab811"
 
     define_method(:install) do
       bin.install "astro-recommender"
@@ -20,24 +20,24 @@ class AstroRecommender < Formula
 
   on_linux do
     if Hardware::CPU.intel? && Hardware::CPU.is_64_bit?
-      url "https://github.com/dkorunic/astro-recommender/releases/download/v0.31.0/astro-recommender_Linux_x86_64.tar.gz"
-      sha256 "9a9b9bfd167a3210f837399eaf7de242afb6759528177ac02f30806d800dfe5e"
+      url "https://github.com/dkorunic/astro-recommender/releases/download/v0.32.0/astro-recommender_Linux_x86_64.tar.gz"
+      sha256 "d84e0451e05974751a0a2f235bc454eeb5e9c63a04ffb575b5b554025fe5dbb0"
       define_method(:install) do
         bin.install "astro-recommender"
         bin.install "astro-notify"
       end
     end
     if Hardware::CPU.arm? && !Hardware::CPU.is_64_bit?
-      url "https://github.com/dkorunic/astro-recommender/releases/download/v0.31.0/astro-recommender_Linux_armv6.tar.gz"
-      sha256 "049f2f713cc6523184824fa1c7eb0f067d5fe7a76c485c3930da262ab8d91602"
+      url "https://github.com/dkorunic/astro-recommender/releases/download/v0.32.0/astro-recommender_Linux_armv6.tar.gz"
+      sha256 "52d8ee5a371eeeb690eff0f9fdef160b535ccc96b61bce9b80b08fb54fb99d7f"
       define_method(:install) do
         bin.install "astro-recommender"
         bin.install "astro-notify"
       end
     end
     if Hardware::CPU.arm? && Hardware::CPU.is_64_bit?
-      url "https://github.com/dkorunic/astro-recommender/releases/download/v0.31.0/astro-recommender_Linux_arm64.tar.gz"
-      sha256 "731fc662cc4bc8cb74b89bbec79bfcdef149142de0dfc3cf3aa5a49c613fd8bd"
+      url "https://github.com/dkorunic/astro-recommender/releases/download/v0.32.0/astro-recommender_Linux_arm64.tar.gz"
+      sha256 "ec4bb0b4afaf3450620d394b1486c0daf9d82ab860d0b84af9c1182b5d21d0df"
       define_method(:install) do
         bin.install "astro-recommender"
         bin.install "astro-notify"
